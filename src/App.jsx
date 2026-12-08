@@ -5,6 +5,12 @@ import Input from './components/Input'
 
 function App() {
 
+    const OnClickEvent = () => {
+    console.log("Button clicked")
+  }
+  const onChangeInput = () => {
+    console.log("Input changed: ");
+  }
 
   return (
     <div className="App">
@@ -13,10 +19,10 @@ function App() {
         id="username"
         placeholder="Enter your username"
         value=""
-        onChange={() => {}}
+        onChange={onChangeInput}
         label="Username"
       />
-      <Button children={<span>Submit</span>} onClick={() => {}}   />
+      <Button children={<span>Submit</span>} onClick={OnClickEvent} />
     </div>
   )
 }
