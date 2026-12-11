@@ -9,7 +9,7 @@ import AboutUs from './pages/AboutUs'
 import NotFounded from './pages/NotFounded'
 import Cart from './pages/Cart'
 import Navbar from './components/NavBar'
-
+import Footer from './components/Footer'
 function App() {
   return (
     <div >
@@ -26,6 +26,7 @@ function App() {
           <Route path='*' element={<NotFounded />} />
         </Routes>
       </main>
+      <Footer />
     </div>
   )
 }
