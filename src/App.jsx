@@ -14,7 +14,7 @@ function App() {
   return (
     <div >
       <Navbar />
-      <main className="px-6 py-6 md:px-16">
+      <main>
         <Routes>
           <Route path='/' element={<Home />} />
           <Route path='/about' element={<AboutUs />} />
