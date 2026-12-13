@@ -1,12 +1,11 @@
-
+import homepage from '../images/homepage.png'
 import React from 'react'
 import { Link } from 'react-router-dom'
 
 function HeroBanner() {
   return (
-    <section className='relative overflow-hidden bg-slate-900 text-white'>
+    <section className='relative overflow-hidden text-black'>
 
-      <div className='absolute inset-0 bg-gradient-to-r from-slate-900 via-slate-900/95 to-blue-950/70'></div>
 
       <div className='relative mx-auto grid max-w-6xl items-center gap-10 px-4 py-20 md:grid-cols-2 lg:py-28'>
 
@@ -39,7 +38,7 @@ function HeroBanner() {
 
             <Link
               to='/products'
-              className='rounded-lg border border-slate-600 px-7 py-3.5 font-semibold text-white transition hover:border-blue-500 hover:text-blue-400'
+              className='rounded-lg border border-slate-600 px-7 py-3.5 font-semibold text-black transition hover:border-blue-500 hover:text-blue-400'
             >
               Shiko Produktet
             </Link>
@@ -83,7 +82,7 @@ function HeroBanner() {
           <div className='absolute -inset-5 rounded-full bg-blue-600/20 blur-3xl'></div>
 
           <img
-            src='https://lh3.googleusercontent.com/gps-cs-s/ANWiy9SRGKj9PNtrP1wlj5OlNY4EnkM8376XTki3f_08TNYwJXYjzeHvNzb0bj0VnWNIiWsSuBtlJWgGENEVNGsBl2D02gXyi2Lfp4a3u_HxwGCQxHmoQkqLd8puOfISFWsemT5Wx8yUeg=s1360-w1360-h1020-rw'
+            src={homepage}
             alt='Vetura sportive'
             className='relative h-[300px] w-full rounded-2xl object-cover shadow-2xl sm:h-[400px] lg:h-[480px]'
           />
