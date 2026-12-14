@@ -6,7 +6,7 @@ function ProductCard({ product }) {
   return (
     <div className='group overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-xl'>
 
-      {/* Product Image */}
+ 
       <div className='relative h-56 overflow-hidden bg-slate-100'>
 
         <img
@@ -29,7 +29,7 @@ function ProductCard({ product }) {
 
       </div>
 
-      {/* Product Details */}
+
       <div className='p-5'>
 
         <p className='text-xs font-semibold uppercase tracking-wide text-blue-600'>
@@ -44,7 +44,7 @@ function ProductCard({ product }) {
           {product.description}
         </p>
 
-        {/* Price and Cart */}
+
         <div className='mt-5 flex items-center justify-between border-t border-slate-100 pt-4'>
 
           <div>

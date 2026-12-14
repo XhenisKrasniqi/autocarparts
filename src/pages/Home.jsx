@@ -2,6 +2,7 @@ import React from 'react'
 import HeroBanner from '../components/HeroBanner'
 import products from '../data/products'
 import ProductCard from '../components/ProductCard'
+import AboutUsCard from '../components/AboutUsCard'
 
 function Home() {
   return (
@@ -27,6 +28,7 @@ function Home() {
       </div>
 
     </section>
+    <AboutUsCard />
     </div>
   )
 }
