@@ -17,7 +17,7 @@ function Register() {
       return
     }
 
-    fetch(`http://localhost:5002/users?email=${email}`)
+    fetch(`http://localhost:5002/users?email=${encodeURIComponent(email.trim())}`)
       .then((response) => {
         if (!response.ok) {
           throw new Error('Network response was not ok')
@@ -31,8 +31,8 @@ function Register() {
         }
 
         const newUser = {
-          name: name,
-          email: email,
+          name: name.trim(),
+          email: email.trim(),
           password: password
         }
 
@@ -51,6 +51,11 @@ function Register() {
 
         if (response) {
           alert('Account created successfully!')
+
+          setName('')
+          setEmail('')
+          setPassword('')
+          setConfirmPassword('')
         }
       })
       .catch((error) => {
@@ -81,6 +86,7 @@ function Register() {
             placeholder="John Doe"
             value={name}
             onChange={(event) => setName(event.target.value)}
+            required
           />
 
           <Input
@@ -90,6 +96,7 @@ function Register() {
             placeholder="john@example.com"
             value={email}
             onChange={(event) => setEmail(event.target.value)}
+            required
           />
 
           <Input
@@ -99,6 +106,7 @@ function Register() {
             placeholder="••••••••"
             value={password}
             onChange={(event) => setPassword(event.target.value)}
+            required
           />
 
           <Input
@@ -108,6 +116,7 @@ function Register() {
             placeholder="••••••••"
             value={confirmPassword}
             onChange={(event) => setConfirmPassword(event.target.value)}
+            required
           />
 
           <div className='pt-3'>
