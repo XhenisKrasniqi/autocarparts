@@ -1,16 +1,44 @@
 
-import React from 'react'
+import React, { useState } from 'react'
 import Input from '../components/Input'
 import Button from '../components/Button'
-import { useState } from 'react'
+import { useNavigate } from 'react-router-dom'
 
 function LogIn() {
+  const navigate = useNavigate()
+
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
 
   const loginAccount = (event) => {
     event.preventDefault()
 
+    fetch(`http://localhost:5002/users?email=${encodeURIComponent(email.trim())}`)
+      .then((response) => {
+        if (!response.ok) {
+          throw new Error('Network response was not ok')
+        }
+        return response.json()
+      })
+      .then((users) => {
+        const user = users.find((user) => user.password === password)
+
+        if (!user) {
+          alert('Incorrect email or password')
+          return
+        }
+
+        alert(`Welcome back, ${user.name}!`)
+
+        setEmail('')
+        setPassword('')
+
+        navigate('/')
+      })
+      .catch((error) => {
+        console.error(error)
+        alert('Something went wrong. Please try again.')
+      })
   }
 
   return (
@@ -35,6 +63,7 @@ function LogIn() {
             placeholder="john@example.com"
             value={email}
             onChange={(event) => setEmail(event.target.value)}
+            required
           />
 
           <Input
@@ -44,10 +73,14 @@ function LogIn() {
             placeholder="••••••••"
             value={password}
             onChange={(event) => setPassword(event.target.value)}
+            required
           />
 
           <div className='flex'>
-            <a href='#' className='text-sm font-semibold text-blue-600 transition-colors hover:text-blue-700'>
+            <a
+              href='#'
+              className='text-sm font-semibold text-blue-600 transition-colors hover:text-blue-700'
+            >
               Forgot password?
             </a>
           </div>
@@ -62,7 +95,10 @@ function LogIn() {
         <div className='mt-8 border-t border-slate-100 pt-6 text-center'>
           <p className='text-sm text-slate-500'>
             Don't have an account?
-            <a href='/register' className='ml-1 font-semibold text-blue-600 transition-colors hover:text-blue-700'>
+            <a
+              href='/register'
+              className='ml-1 font-semibold text-blue-600 transition-colors hover:text-blue-700'
+            >
               Register
             </a>
           </p>
