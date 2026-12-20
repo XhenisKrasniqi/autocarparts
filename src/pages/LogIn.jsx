@@ -1,8 +1,11 @@
 
 import React, { useState } from 'react'
+import { Link, useNavigate } from 'react-router-dom'
+import { Eye, EyeOff } from 'lucide-react'
+
 import Input from '../components/Input'
 import Button from '../components/Button'
-import { useNavigate } from 'react-router-dom'
+import ErrorMessage from '../components/ErrorMessage'
 
 function LogIn() {
   const navigate = useNavigate()
@@ -10,101 +13,197 @@ function LogIn() {
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
 
-  const loginAccount = (event) => {
-    event.preventDefault()
+  const [showPassword, setShowPassword] = useState(false)
 
-    fetch(`http://localhost:5002/users?email=${encodeURIComponent(email.trim())}`)
-      .then((response) => {
-        if (!response.ok) {
-          throw new Error('Network response was not ok')
-        }
-        return response.json()
-      })
-      .then((users) => {
-        const user = users.find((user) => user.password === password)
+  const [errors, setErrors] = useState({})
+  const [errorMessage, setErrorMessage] = useState('')
 
-        if (!user) {
-          alert('Incorrect email or password')
-          return
-        }
+  const handleSubmit = async (e) => {
+    e.preventDefault()
 
-        alert(`Welcome back, ${user.name}!`)
+    // Validate empty fields
+    const newErrors = {}
 
-        setEmail('')
-        setPassword('')
+    if (!email.trim()) {
+      newErrors.email = 'This field must be filled!'
+    }
 
-        navigate('/')
-      })
-      .catch((error) => {
-        console.error(error)
-        alert('Something went wrong. Please try again.')
-      })
+    if (!password.trim()) {
+      newErrors.password = 'This field must be filled!'
+    }
+
+    setErrors(newErrors)
+
+    if (Object.keys(newErrors).length > 0) {
+      return
+    }
+
+    try {
+      // Find user by email
+      const response = await fetch(
+        `http://localhost:5002/users?email=${encodeURIComponent(email.trim())}`
+      )
+
+      if (!response.ok) {
+        throw new Error('Could not connect to server.')
+      }
+
+      const users = await response.json()
+
+      // Check email and password
+      const loggedInUser = users.find(
+        (user) => user.password === password
+      )
+
+      if (!loggedInUser) {
+        setErrorMessage(
+          'Incorrect email or password. Please try again.'
+        )
+        return
+      }
+
+      // Clear inputs
+      setEmail('')
+      setPassword('')
+      setErrors({})
+      setShowPassword(false)
+
+      // Navigate to Home
+      navigate('/')
+
+    } catch (error) {
+      setErrorMessage(
+        'Something went wrong. Please try again later.'
+      )
+    }
   }
 
   return (
-    <main className='flex flex-1 items-center justify-center bg-slate-50 px-6 py-16 sm:px-10 lg:px-16'>
-      <form
-        className='w-full max-w-lg rounded-2xl border border-slate-200 bg-white p-8 shadow-lg shadow-slate-200/50 sm:p-10'
-        onSubmit={loginAccount}
-      >
-        <h1 className='text-3xl font-extrabold tracking-tight text-slate-900'>
-          Welcome Back
-        </h1>
+    <>
+      <main className='flex flex-1 items-center justify-center bg-slate-50 px-6 py-16 sm:px-10 lg:px-16'>
 
-        <p className='mt-2 text-sm leading-6 text-slate-500'>
-          Login to access your account and explore our marketplace.
-        </p>
+        <form
+          onSubmit={handleSubmit}
+          noValidate
+          className='w-full max-w-lg rounded-2xl border border-slate-200 bg-white p-8 shadow-lg shadow-slate-200/50 sm:p-10'
+        >
 
-        <div className='mt-8 flex flex-col gap-5'>
-          <Input
-            id="email"
-            type='email'
-            label="Email address"
-            placeholder="john@example.com"
-            value={email}
-            onChange={(event) => setEmail(event.target.value)}
-            required
-          />
+          {/* Header */}
+          <div className='mb-8 text-center'>
+            <h1 className='text-3xl font-bold text-slate-900'>
+              Welcome Back
+            </h1>
 
-          <Input
-            id="password"
-            type='password'
-            label="Password"
-            placeholder="••••••••"
-            value={password}
-            onChange={(event) => setPassword(event.target.value)}
-            required
-          />
-
-          <div className='flex'>
-            <a
-              href='#'
-              className='text-sm font-semibold text-blue-600 transition-colors hover:text-blue-700'
-            >
-              Forgot password?
-            </a>
+            <p className='mt-3 text-sm text-slate-500'>
+              Login to your AutoCarParts account.
+            </p>
           </div>
 
-          <div className='pt-3'>
-            <Button type='submit'>
+          <div className='space-y-5'>
+
+            {/* Email */}
+            <div>
+              <Input
+                id='email'
+                label='Email Address'
+                type='email'
+                placeholder='Enter your email'
+                value={email}
+                onChange={(e) => {
+                  setEmail(e.target.value)
+                  setErrors((prev) => ({
+                    ...prev,
+                    email: '',
+                  }))
+                }}
+              />
+
+              {errors.email && (
+                <p className='mt-1 text-xs text-red-600'>
+                  {errors.email}
+                </p>
+              )}
+            </div>
+
+            {/* Password */}
+            <div>
+              <label
+                htmlFor='password'
+                className='mb-2 block text-sm font-medium text-slate-700'
+              >
+                Password
+              </label>
+
+              <div className='relative'>
+                <input
+                  id='password'
+                  type={showPassword ? 'text' : 'password'}
+                  placeholder='Enter your password'
+                  value={password}
+                  onChange={(e) => {
+                    setPassword(e.target.value)
+                    setErrors((prev) => ({
+                      ...prev,
+                      password: '',
+                    }))
+                  }}
+                  className='w-full rounded-xl border border-slate-300 px-4 py-3 pr-12 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100'
+                />
+
+                <button
+                  type='button'
+                  onClick={() => setShowPassword(!showPassword)}
+                  aria-label={
+                    showPassword ? 'Hide password' : 'Show password'
+                  }
+                  className='absolute right-4 top-1/2 -translate-y-1/2 text-slate-500 transition hover:text-blue-600'
+                >
+                  {showPassword ? (
+                    <EyeOff size={20} />
+                  ) : (
+                    <Eye size={20} />
+                  )}
+                </button>
+              </div>
+
+              {errors.password && (
+                <p className='mt-1 text-xs text-red-600'>
+                  {errors.password}
+                </p>
+              )}
+            </div>
+
+          </div>
+
+          {/* Submit Button */}
+          <div className='mt-8'>
+            <Button type='submit' className='w-full'>
               Login
             </Button>
           </div>
-        </div>
 
-        <div className='mt-8 border-t border-slate-100 pt-6 text-center'>
-          <p className='text-sm text-slate-500'>
-            Don't have an account?
-            <a
-              href='/register'
-              className='ml-1 font-semibold text-blue-600 transition-colors hover:text-blue-700'
+          {/* Register Link */}
+          <p className='mt-6 text-center text-sm text-slate-500'>
+            Don't have an account?{' '}
+            <Link
+              to='/register'
+              className='font-semibold text-blue-600 hover:text-blue-700'
             >
-              Register
-            </a>
+              Create Account
+            </Link>
           </p>
-        </div>
-      </form>
-    </main>
+
+        </form>
+      </main>
+
+      {/* Error Modal */}
+      {errorMessage && (
+        <ErrorMessage
+          message={errorMessage}
+          onClose={() => setErrorMessage('')}
+        />
+      )}
+    </>
   )
 }
 
