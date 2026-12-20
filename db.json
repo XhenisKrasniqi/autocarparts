@@ -17,6 +17,18 @@
       "email": "xheniskrasniqi6@gmail.com",
       "password": "Xhenis Krasniqi",
       "id": "hv_DTrcRQtg"
+    },
+    {
+      "name": "Xhenis Krasniqi1",
+      "email": "xheniskrasniqi20@gmail.com",
+      "password": "12345678",
+      "id": "KvXZTgB2yME"
+    },
+    {
+      "name": "Xhenis Krasniqi",
+      "email": "xheniskrasniqi61@gmail.com",
+      "password": "12",
+      "id": "G9wxHrUys10"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"
