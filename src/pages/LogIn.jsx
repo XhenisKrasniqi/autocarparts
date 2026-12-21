@@ -6,9 +6,11 @@ import { Eye, EyeOff } from 'lucide-react'
 import Input from '../components/Input'
 import Button from '../components/Button'
 import ErrorMessage from '../components/ErrorMessage'
+import { useAuth } from '../context/AuthContext'
 
 function LogIn() {
   const navigate = useNavigate()
+  const { login } = useAuth()
 
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
@@ -21,7 +23,6 @@ function LogIn() {
   const handleSubmit = async (e) => {
     e.preventDefault()
 
-    // Validate empty fields
     const newErrors = {}
 
     if (!email.trim()) {
@@ -39,7 +40,6 @@ function LogIn() {
     }
 
     try {
-      // Find user by email
       const response = await fetch(
         `http://localhost:5002/users?email=${encodeURIComponent(email.trim())}`
       )
@@ -50,7 +50,6 @@ function LogIn() {
 
       const users = await response.json()
 
-      // Check email and password
       const loggedInUser = users.find(
         (user) => user.password === password
       )
@@ -62,13 +61,16 @@ function LogIn() {
         return
       }
 
+      // Save logged-in user
+      login(loggedInUser)
+
       // Clear inputs
       setEmail('')
       setPassword('')
       setErrors({})
       setShowPassword(false)
 
-      // Navigate to Home
+      // Go to Home
       navigate('/')
 
     } catch (error) {
@@ -88,7 +90,6 @@ function LogIn() {
           className='w-full max-w-lg rounded-2xl border border-slate-200 bg-white p-8 shadow-lg shadow-slate-200/50 sm:p-10'
         >
 
-          {/* Header */}
           <div className='mb-8 text-center'>
             <h1 className='text-3xl font-bold text-slate-900'>
               Welcome Back
@@ -153,9 +154,7 @@ function LogIn() {
                 <button
                   type='button'
                   onClick={() => setShowPassword(!showPassword)}
-                  aria-label={
-                    showPassword ? 'Hide password' : 'Show password'
-                  }
+                  aria-label={showPassword ? 'Hide password' : 'Show password'}
                   className='absolute right-4 top-1/2 -translate-y-1/2 text-slate-500 transition hover:text-blue-600'
                 >
                   {showPassword ? (
@@ -175,14 +174,12 @@ function LogIn() {
 
           </div>
 
-          {/* Submit Button */}
           <div className='mt-8'>
             <Button type='submit' className='w-full'>
               Login
             </Button>
           </div>
 
-          {/* Register Link */}
           <p className='mt-6 text-center text-sm text-slate-500'>
             Don't have an account?{' '}
             <Link
@@ -196,7 +193,6 @@ function LogIn() {
         </form>
       </main>
 
-      {/* Error Modal */}
       {errorMessage && (
         <ErrorMessage
           message={errorMessage}

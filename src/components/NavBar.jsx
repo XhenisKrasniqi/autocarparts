@@ -1,9 +1,7 @@
-
 import { NavLink } from 'react-router-dom'
 import { Heart, ShoppingCart } from 'lucide-react'
 import logo from '../images/images.png'
-
-
+import { useAuth } from '../context/AuthContext'
 
 const links = [
   { to: '/', name: 'Home' },
@@ -16,24 +14,37 @@ const links = [
 ]
 
 export default function Navbar() {
+  const { user, logout } = useAuth()
+
+  const visibleLinks = links.filter(({ to }) =>
+    user ? to !== '/login' && to !== '/register' : true
+  )
+
   return (
     <nav className="bg-primary text-white">
-      <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 py-4">
+      <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 py-2">
 
-        
-          <img src={logo} alt="AutoCarParts Logo" className="h-30 w-auto max-w-[220px] object-contain"/>
-        
+        {/* Logo */}
+        <NavLink to="/">
+          <img
+            src={logo}
+            alt="AutoCarParts Logo"
+            className="h-16 w-auto max-w-[150px] object-contain"
+          />
+        </NavLink>
 
+        {/* Navigation Links */}
         <div className="flex flex-wrap items-center gap-5">
-          {links.map(({ to, name, Icon, button }) => (
+          {visibleLinks.map(({ to, name, Icon, button }) => (
             <NavLink
               key={to}
               to={to}
               aria-label={name}
               title={name}
               className={({ isActive }) => {
-                if (button)
+                if (button) {
                   return 'rounded-md bg-accent px-4 py-2 font-semibold text-primary'
+                }
 
                 return isActive
                   ? 'text-accent'
@@ -43,8 +54,23 @@ export default function Navbar() {
               {Icon ? <Icon size={22} /> : name}
             </NavLink>
           ))}
-        </div>
 
+          {/* User Authentication */}
+          {user && (
+            <>
+              <span className="font-semibold text-white">
+                Përshëndetje, {user.name}!
+              </span>
+
+              <button
+                onClick={logout}
+                className="rounded-md bg-accent px-4 py-2 font-semibold text-primary"
+              >
+                Logout
+              </button>
+            </>
+          )}
+        </div>
       </div>
     </nav>
   )
