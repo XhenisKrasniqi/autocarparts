@@ -2,15 +2,30 @@
 import React from 'react'
 import { ShoppingCart, Heart } from 'lucide-react'
 
+import frontLip from '../images/frontlip g30.jpeg'
+import timon from '../images/timon amg.jpeg'
+import diffuser from '../images/diffuser g30.jpeg'
+import diffuserw222 from '../images/diffuser-w222.jpeg'
+import aerokit_g01 from '../images/aerokit-g01.jpeg'
+import diffuserw214 from '../images/diffuser-w214.jpeg'
+
+const productImages = {
+  1: frontLip,
+  2: timon,
+  3: diffuser,
+  4: diffuserw222,
+  5: aerokit_g01,
+  6: diffuserw214
+}
+
 function ProductCard({ product }) {
   return (
     <div className='group overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-xl'>
 
- 
       <div className='relative h-56 overflow-hidden bg-slate-100'>
 
         <img
-          src={product.image}
+          src={productImages[product.id]}
           alt={product.title}
           className='h-full w-full object-cover transition duration-500 group-hover:scale-110'
         />
@@ -29,7 +44,6 @@ function ProductCard({ product }) {
 
       </div>
 
-
       <div className='p-5'>
 
         <p className='text-xs font-semibold uppercase tracking-wide text-blue-600'>
@@ -43,7 +57,6 @@ function ProductCard({ product }) {
         <p className='mt-2 text-sm text-slate-500'>
           {product.description}
         </p>
-
 
         <div className='mt-5 flex items-center justify-between border-t border-slate-100 pt-4'>
 
