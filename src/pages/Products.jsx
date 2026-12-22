@@ -1,8 +1,41 @@
-import React from 'react'
-import products from '../data/products'
+
+import React, { useEffect, useState } from 'react'
 import ProductCard from '../components/ProductCard'
 
 function Products() {
+  const [products, setProducts] = useState([])
+  const [loading, setLoading] = useState(true)
+  const [error, setError] = useState('')
+
+  useEffect(() => {
+    const fetchProducts = async () => {
+      try {
+        const response = await fetch('http://localhost:5002/products')
+
+        if (!response.ok) {
+          throw new Error('Nuk mund të ngarkohen produktet!')
+        }
+
+        const data = await response.json()
+        setProducts(data)
+      } catch (error) {
+        setError(error.message)
+      } finally {
+        setLoading(false)
+      }
+    }
+
+    fetchProducts()
+  }, [])
+
+  if (loading) {
+    return <p className="py-12 text-center">Duke ngarkuar produktet...</p>
+  }
+
+  if (error) {
+    return <p className="py-12 text-center text-red-500">{error}</p>
+  }
+
   return (
     <section className='mx-auto max-w-6xl px-4 py-12'>
 

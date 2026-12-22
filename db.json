@@ -31,5 +31,61 @@
       "id": "G9wxHrUys10"
     }
   ],
-  "$schema": "./node_modules/json-server/schema.json"
+
+  "products": [
+        {
+            "id": 1,
+            "title": "Front lip G30 M-packet",
+            "description": "Front lip G30 M-packet",
+            "type": "exterior",
+            "carType": "BMW",
+            "price": 99.99,
+            "image": "./images/frontlip g30.jpeg"
+        },
+        {
+            "id": 2,
+            "title": "Timon Amg-line",
+            "description": "Timon Amg-line",
+            "type": "interior",
+            "carType": "Mercedes-Benz",
+            "price": 999.99,
+            "image": "./images/timon amg.jpeg"
+        },
+        {
+            "id": 3,
+            "title": "Diffuser G30 M-packet",
+            "description": "Diffuser G30 M-packet",
+            "type": "exterior",
+            "carType": "BMW",
+            "price": 89.99,
+            "image": "./images/diffuser g30.jpeg"
+        },
+        {
+            "id": 4,
+            "title": "Diffuser S63 W222",
+            "description": "Diffuser S63 W222",
+            "type": "exterior",
+            "carType": "Mercedes-Benz",
+            "price": 399.99,
+            "image": "./images/diffuser-w222.jpeg"
+        },
+        {
+            "id": 5,
+            "title": "Aerokit G01",
+            "description": "Aerokit G01",
+            "type": "exterior",
+            "carType": "BMW",
+            "price": 499.99,
+            "image": "./images/aerokit-g01.jpeg"
+        },
+        {
+            "id": 6,
+            "title": "Diffuser W214",
+            "description": "Diffuser W214",
+            "type": "exterior",
+            "carType": "Mercedes-Benz",
+            "price": 599.99,
+            "image": "./images/diffuser-w214.jpeg"
+        }
+  ]
 }
