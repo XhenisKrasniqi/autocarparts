@@ -38,7 +38,7 @@ function Cart() {
   return (
     <section className='mx-auto min-h-[60vh] max-w-6xl px-4 py-12'>
 
-      {/* Heading */}
+
       <div className='mb-8 flex items-center gap-3'>
         <ShoppingCart size={30} className='text-blue-600' />
 
@@ -78,7 +78,7 @@ function Cart() {
 
         <div className='grid grid-cols-1 gap-8 lg:grid-cols-3'>
 
-          {/* Cart products */}
+   
           <div className='space-y-5 lg:col-span-2'>
 
             {cart.map((product) => (
@@ -108,7 +108,7 @@ function Cart() {
                     {Number(product.price).toFixed(2)} €
                   </p>
 
-                  {/* Quantity controls */}
+           
                   <div className='mt-4 flex items-center gap-3'>
 
                     <button
@@ -137,7 +137,7 @@ function Cart() {
 
                 </div>
 
-                {/* Price and remove */}
+         
                 <div className='flex items-center justify-between gap-4 sm:flex-col sm:items-end'>
 
                   <p className='font-bold text-slate-900'>
@@ -161,7 +161,7 @@ function Cart() {
 
           </div>
 
-          {/* Order summary */}
+   
           <div className='h-fit rounded-xl border border-slate-200 bg-white p-6 shadow-sm'>
 
             <h3 className='mb-5 text-xl font-bold text-slate-900'>
@@ -192,7 +192,7 @@ function Cart() {
 
             </div>
 
-            {/* Checkout button */}
+    
             <button
               type='button'
               onClick={handleCheckout}

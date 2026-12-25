@@ -11,6 +11,7 @@ import AboutUs from './pages/AboutUs'
 import NotFounded from './pages/NotFounded'
 import Cart from './pages/Cart'
 import Checkout from './pages/Checkout'
+import ProductDetails from './pages/ProductDetails'
 
 import Navbar from './components/NavBar'
 import Footer from './components/Footer'
@@ -30,6 +31,7 @@ function App() {
           <Route path='/favorites' element={<Favorites />} />
           <Route path='/cart' element={<Cart />} />
           <Route path='/checkout' element={<Checkout />} />
+          <Route path='/products/:id' element={<ProductDetails />} />
           <Route path='*' element={<NotFounded />} />
         </Routes>
       </main>
