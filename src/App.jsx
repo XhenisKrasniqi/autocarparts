@@ -1,5 +1,7 @@
+
 import './App.css'
 import { Routes, Route } from 'react-router-dom'
+
 import Home from './pages/Home'
 import LogIn from './pages/LogIn'
 import Register from './pages/Register'
@@ -8,12 +10,16 @@ import Products from './pages/Products'
 import AboutUs from './pages/AboutUs'
 import NotFounded from './pages/NotFounded'
 import Cart from './pages/Cart'
+import Checkout from './pages/Checkout'
+
 import Navbar from './components/NavBar'
 import Footer from './components/Footer'
+
 function App() {
   return (
-    <div >
+    <div>
       <Navbar />
+
       <main>
         <Routes>
           <Route path='/' element={<Home />} />
@@ -23,9 +29,11 @@ function App() {
           <Route path='/products' element={<Products />} />
           <Route path='/favorites' element={<Favorites />} />
           <Route path='/cart' element={<Cart />} />
+          <Route path='/checkout' element={<Checkout />} />
           <Route path='*' element={<NotFounded />} />
         </Routes>
       </main>
+
       <Footer />
     </div>
   )

@@ -5,22 +5,24 @@ import { useNavigate } from 'react-router-dom'
 
 import { useAuth } from '../context/AuthContext'
 import { useFavorites } from '../context/FavoritesContext'
+import { useCart } from '../context/CartContext'
 
 import frontLip from '../images/frontlip g30.jpeg'
 import timon from '../images/timon amg.jpeg'
 import diffuser from '../images/diffuser g30.jpeg'
-import aerokit_g01 from '../images/aerokit-g01.jpeg'
 import diffuserw222 from '../images/diffuser-w222.jpeg'
 import diffuserw214 from '../images/diffuser-w214.jpeg'
+import aerokit_g01 from '../images/aerokit-g01.jpeg'
+
 
 
 const productImages = {
   1: frontLip,
   2: timon,
   3: diffuser,
-  4: diffuserw222,
-  5: aerokit_g01,
-  6: diffuserw214
+    4: diffuserw222,
+    5: diffuserw214,
+    6: aerokit_g01,
 }
 
 function ProductCard({ product }) {
@@ -33,6 +35,8 @@ function ProductCard({ product }) {
     removeFromFavorites,
     isFavorite
   } = useFavorites()
+
+  const { addToCart } = useCart()
 
   const favorite = isFavorite(product.id)
 
@@ -47,6 +51,15 @@ function ProductCard({ product }) {
     } else {
       addToFavorites(product)
     }
+  }
+
+  const handleAddToCart = () => {
+    if (!user) {
+      navigate('/login')
+      return
+    }
+
+    addToCart(product)
   }
 
   return (
@@ -64,9 +77,7 @@ function ProductCard({ product }) {
           type='button'
           onClick={handleFavorite}
           className={`absolute right-3 top-3 rounded-full bg-white p-2 shadow-md transition ${
-            favorite
-              ? 'text-red-500'
-              : 'text-slate-600 hover:text-red-500'
+            favorite ? 'text-red-500' : 'text-slate-600 hover:text-red-500'
           }`}
           aria-label='Shto te të preferuarat'
         >
@@ -108,6 +119,7 @@ function ProductCard({ product }) {
 
           <button
             type='button'
+            onClick={handleAddToCart}
             className='flex items-center gap-2 rounded-lg bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-blue-700'
           >
             <ShoppingCart size={18} />
