@@ -86,6 +86,87 @@
             "carType": "Mercedes-Benz",
             "price": 599.99,
             "image": "./images/diffuser-w214.jpeg"
+        },
+        {
+            "id": 7,
+            "title": "Bodykit Golf 8",
+            "description": "Bodykit Golf 8",
+            "type": "exterior",
+            "carType": "Volkswagen",
+            "price": 799.99,
+            "image": "./images/bodykit golf 8.jpeg"
+        },
+        {
+            "id": 8,
+            "title": "Diffuser Brabus W222",
+            "description": "Diffuser Brabus W222",
+            "type": "exterior",
+            "carType": "Mercedes-Benz",
+            "price": 899.99,
+            "image": "./images/diffuser brabus w222.jpeg"
+        },
+        {
+            "id": 9,
+            "title": "Fara Golf 8",
+            "description": "Fara Golf 8",
+            "type": "exterior",
+            "carType": "Volkswagen",
+            "price": 199.99,
+            "image": "./images/fara golf 8.jpeg"
+        },
+        {
+            "id": 10,
+            "title": "Grill AMG W222",
+            "description": "Grill AMG W222",
+            "type": "exterior",
+            "carType": "Mercedes-Benz",
+            "price": 299.99,
+            "image": "./images/grill amg w222.jpeg"
+        },
+        {
+            "id": 11,
+            "title": "Grill Brabus W213",
+            "description": "Grill Brabus W213",
+            "type": "exterior",
+            "carType": "Mercedes-Benz",
+            "price": 399.99,
+            "image": "./images/grill brabus w213.jpeg"
+        },
+        {
+            "id": 12,
+            "title": "Grill Brabus W167",
+            "description": "Grill Brabus W167",
+            "type": "exterior",
+            "carType": "Mercedes-Benz",
+            "price": 499.99,
+            "image": "./images/grill brabus w167.jpeg"
+        },
+        {
+            "id": 13,
+            "title": "Shtopa F10",
+            "description": "Shtopa F10",
+            "type": "exterior",
+            "carType": "BMW",
+            "price": 199.99,
+            "image": "./images/shtopa f10.jpeg"
+        },
+        {
+            "id": 14,
+            "title": "Shtopa Golf 8",
+            "description": "Shtopa Golf 8",
+            "type": "exterior",
+            "carType": "Volkswagen",
+            "price": 199.99,
+            "image": "./images/shtopa golf 8.jpeg"
+        },
+        {
+            "id": 15,
+            "title": "Spoiler Tiguan",
+            "description": "Spoiler Tiguan",
+            "type": "exterior",
+            "carType": "Volkswagen",
+            "price": 299.99,
+            "image": "./images/spoiler tiguan.jpeg"
         }
-  ]
+    ]
 }

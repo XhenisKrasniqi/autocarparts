@@ -1,6 +1,6 @@
 
 import React, { useEffect, useState } from 'react'
-import { Search, SlidersHorizontal, X, RotateCcw } from 'lucide-react'
+import { Search, SlidersHorizontal, X, RotateCcw, ChevronLeft, ChevronRight } from 'lucide-react'
 import ProductCard from '../components/ProductCard'
 
 function Products() {
@@ -8,13 +8,14 @@ function Products() {
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
 
-  // Filter states
   const [search, setSearch] = useState('')
   const [selectedBrand, setSelectedBrand] = useState('all')
   const [selectedCategory, setSelectedCategory] = useState('all')
   const [sortBy, setSortBy] = useState('default')
 
-  // Fetch products
+  const [currentPage, setCurrentPage] = useState(1)
+  const productsPerPage = 9
+
   useEffect(() => {
     const fetchProducts = async () => {
       try {
@@ -36,7 +37,10 @@ function Products() {
     fetchProducts()
   }, [])
 
-  // Filter products
+  useEffect(() => {
+    setCurrentPage(1)
+  }, [search, selectedBrand, selectedCategory, sortBy])
+
   const filteredProducts = products
     .filter((product) => {
       const searchMatch =
@@ -68,12 +72,26 @@ function Products() {
       return 0
     })
 
-  // Reset filters
+  const totalPages = Math.ceil(filteredProducts.length / productsPerPage)
+
+  const startIndex = (currentPage - 1) * productsPerPage
+  const endIndex = startIndex + productsPerPage
+
+  const currentProducts = filteredProducts.slice(startIndex, endIndex)
+
+  const goToPage = (page) => {
+    if (page >= 1 && page <= totalPages) {
+      setCurrentPage(page)
+      window.scrollTo({ top: 0, behavior: 'smooth' })
+    }
+  }
+
   const resetFilters = () => {
     setSearch('')
     setSelectedBrand('all')
     setSelectedCategory('all')
     setSortBy('default')
+    setCurrentPage(1)
   }
 
   if (loading) {
@@ -95,7 +113,6 @@ function Products() {
   return (
     <section className='mx-auto min-h-screen max-w-7xl px-4 py-12'>
 
-  
       <div className='mb-10 text-center'>
         <p className='mb-2 text-sm font-bold uppercase tracking-widest text-blue-600'>
           AutoCarParts
@@ -110,16 +127,13 @@ function Products() {
         </p>
       </div>
 
-     
       <div className='grid grid-cols-1 items-start gap-8 lg:grid-cols-4'>
 
-      
         <aside className='rounded-xl border border-slate-200 bg-white p-5 shadow-sm lg:col-span-1'>
 
           <div className='mb-6 flex items-center justify-between'>
             <div className='flex items-center gap-2'>
               <SlidersHorizontal size={21} className='text-blue-600' />
-
               <h2 className='text-lg font-bold text-slate-900'>
                 Filtrat
               </h2>
@@ -134,7 +148,6 @@ function Products() {
             </button>
           </div>
 
-       
           <div className='mb-7'>
             <label className='mb-2 block text-sm font-semibold text-slate-700'>
               Kërko produktin
@@ -156,14 +169,12 @@ function Products() {
             </div>
           </div>
 
-     
           <div className='mb-7'>
             <label className='mb-3 block text-sm font-semibold text-slate-700'>
               Marka e veturës
             </label>
 
             <div className='space-y-3'>
-
               {['all', 'BMW', 'Mercedes-Benz', 'Audi', 'Volkswagen'].map((brand) => (
                 <label
                   key={brand}
@@ -181,12 +192,10 @@ function Products() {
                   {brand === 'all' ? 'Të gjitha markat' : brand}
                 </label>
               ))}
-
             </div>
           </div>
 
           <div className='mb-7 border-t border-slate-100' />
-
 
           <div className='mb-7'>
             <label className='mb-3 block text-sm font-semibold text-slate-700'>
@@ -194,7 +203,6 @@ function Products() {
             </label>
 
             <div className='space-y-3'>
-
               {[
                 { value: 'all', label: 'Të gjitha kategoritë' },
                 { value: 'exterior', label: 'Exterior' },
@@ -216,7 +224,6 @@ function Products() {
                   {category.label}
                 </label>
               ))}
-
             </div>
           </div>
 
@@ -230,9 +237,7 @@ function Products() {
 
         </aside>
 
-
         <div className='lg:col-span-3'>
-
 
           <div className='mb-6 flex flex-col justify-between gap-4 rounded-xl border border-slate-200 bg-white p-4 shadow-sm sm:flex-row sm:items-center'>
 
@@ -247,10 +252,7 @@ function Products() {
             </div>
 
             <div className='flex items-center gap-3'>
-              <label
-                htmlFor='sort'
-                className='whitespace-nowrap text-sm text-slate-500'
-              >
+              <label htmlFor='sort' className='whitespace-nowrap text-sm text-slate-500'>
                 Rendit sipas:
               </label>
 
@@ -269,20 +271,60 @@ function Products() {
 
           </div>
 
-  
-          {filteredProducts.length > 0 ? (
+          {currentProducts.length > 0 ? (
+            <>
+              <div className='grid grid-cols-1 gap-6 sm:grid-cols-2 xl:grid-cols-3'>
+                {currentProducts.map((product) => (
+                  <ProductCard
+                    key={product.id}
+                    product={product}
+                  />
+                ))}
+              </div>
 
-            <div className='grid grid-cols-1 gap-6 sm:grid-cols-2 xl:grid-cols-3'>
-              {filteredProducts.map((product) => (
-                <ProductCard
-                  key={product.id}
-                  product={product}
-                />
-              ))}
-            </div>
+              {totalPages > 1 && (
+                <div className='mt-12 flex flex-wrap items-center justify-center gap-2'>
 
+                  <button
+                    onClick={() => goToPage(currentPage - 1)}
+                    disabled={currentPage === 1}
+                    className='flex items-center gap-1 rounded-lg border border-slate-300 px-3 py-2 text-sm font-semibold text-slate-600 transition hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-40'
+                  >
+                    <ChevronLeft size={18} />
+                    Previous
+                  </button>
+
+                  {Array.from({ length: totalPages }, (_, index) => index + 1).map((page) => (
+                    <button
+                      key={page}
+                      onClick={() => goToPage(page)}
+                      className={`h-10 min-w-10 rounded-lg px-3 text-sm font-bold transition ${
+                        currentPage === page
+                          ? 'bg-blue-600 text-white shadow-md'
+                          : 'border border-slate-300 text-slate-600 hover:bg-slate-100'
+                      }`}
+                    >
+                      {page}
+                    </button>
+                  ))}
+
+                  <button
+                    onClick={() => goToPage(currentPage + 1)}
+                    disabled={currentPage === totalPages}
+                    className='flex items-center gap-1 rounded-lg border border-slate-300 px-3 py-2 text-sm font-semibold text-slate-600 transition hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-40'
+                  >
+                    Next
+                    <ChevronRight size={18} />
+                  </button>
+
+                </div>
+              )}
+
+              <p className='mt-4 text-center text-sm text-slate-500'>
+                Duke shfaqur {startIndex + 1}–{Math.min(endIndex, filteredProducts.length)} nga {filteredProducts.length} produkte
+              </p>
+            </>
           ) : (
-
             <div className='rounded-xl border border-slate-200 bg-white px-5 py-20 text-center shadow-sm'>
               <Search
                 size={45}
@@ -304,7 +346,6 @@ function Products() {
                 Shfaq të gjitha produktet
               </button>
             </div>
-
           )}
 
         </div>

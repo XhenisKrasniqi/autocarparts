@@ -11,12 +11,34 @@ import frontLip from '../images/frontlip g30.jpeg'
 import timon from '../images/timon amg.jpeg'
 import diffuser from '../images/diffuser g30.jpeg'
 import aerokit from '../images/aerokit-g01.jpeg'
+import diffuserw222 from '../images/diffuser-w222.jpeg'
+import diffuserw214 from '../images/diffuser-w214.jpeg'
+import bodykit_golf8 from '../images/bodykit golf 8.jpeg'
+import diffuser_brabus_w222 from '../images/diffuser brabus w222.jpeg'
+import fara_golf8 from '../images/fara golf 8.jpeg'
+import grill_amg_w222 from '../images/grill amg w222.jpeg'
+import grill_brabus_w213 from '../images/grill brabus w213.jpeg'
+import grill_brabus_w167 from '../images/grill brabus w167.jpeg'
+import shtopa_f10 from '../images/shtopa f10.jpeg'
+import shtopa_golf8 from '../images/shtopa golf 8.jpeg'
+import spoiler_tiguan from '../images/spoiler tiguan.jpeg'
 
 const productImages = {
   1: frontLip,
   2: timon,
   3: diffuser,
+  4: diffuserw214,
   5: aerokit,
+  6: diffuserw222,
+  7: bodykit_golf8,
+  8: diffuser_brabus_w222,
+  9: fara_golf8,
+  10: grill_amg_w222,
+  11: grill_brabus_w213,
+  12: grill_brabus_w167,
+  13: shtopa_f10,
+  14: shtopa_golf8,
+  15: spoiler_tiguan
 }
 
 function ProductCard({ product }) {
