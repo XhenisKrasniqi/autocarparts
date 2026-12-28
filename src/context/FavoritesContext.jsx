@@ -28,7 +28,7 @@ export function FavoritesProvider({ children }) {
     }
   })
 
-  // Ngarko Favorites për përdoruesin aktual
+
   useEffect(() => {
     if (!userId) {
       setFavoriteData({ userId: null, items: [] })
@@ -46,7 +46,7 @@ export function FavoritesProvider({ children }) {
   const favorites =
     favoriteData.userId === userId ? favoriteData.items : []
 
-  // Ruaj Favorites vetëm për përdoruesin përkatës
+
   useEffect(() => {
     if (!userId || favoriteData.userId !== userId) return
 
